@@ -1,0 +1,80 @@
+﻿@model IEnumerable<EmployeeAttendance.Models.Employee>
+@{
+    ViewData["Title"] = "Attendance Calendar";
+    var employees = ViewBag.Employees as List<EmployeeAttendance.Models.Employee>
+                    ?? new List<EmployeeAttendance.Models.Employee>();
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Attendance Calendar</h2>
+
+    <!-- Filters -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label>Employee</label>
+            <select id="empSelect" class="form-select">
+                <option value="">Select Employee</option>
+                @foreach (var emp in employees)
+                {
+                    <option value="@emp.Id">@emp.FullName</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label>Month</label>
+            <input type="month" id="monthSelect" class="form-control" />
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-primary w-100" onclick="loadCalendar()">Load Calendar</button>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="mb-3">
+        <span class="badge bg-success me-2">Present</span>
+        <span class="badge bg-danger">Absent</span>
+    </div>
+
+    <!-- Calendar -->
+    <table class="table table-bordered text-center">
+        <thead class="table-light">
+            <tr>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+                <th>Sun</th>
+            </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+    </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="attModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mark Attendance</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p id="modalEmpName"></p>
+                <p id="modalDate"></p>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-success" id="btnPresent">Mark Present</button>
+                    <button class="btn btn-danger" id="btnAbsent">Mark Absent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/attendance.js"></script>
+}

@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container py-5">
+
+    <!-- Welcome -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Welcome to Employee Attendance Management System</h2>
+        <p class="text-muted">
+            Manage employees, attendance, and reports from one system dashboard.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- Left System Menu -->
+        <div class="col-md-6">
+
+            <div class="row g-3">
+
+                <div class="col-6">
+                    <a asp-controller="Employee" asp-action="Index" class="system-card">
+                        <h5>Employees</h5>
+                        <p>Manage employee data</p>
+                    </a>
+                </div>
+
+                <div class="col-6">
+                    <a asp-controller="Employee" asp-action="Create" class="system-card">
+                        <h5>Add Employee</h5>
+                        <p>Add new staff member</p>
+                    </a>
+                </div>
+
+                <div class="col-6">
+                    <a asp-controller="Attendance" asp-action="Index" class="system-card">
+                        <h5>Attendance</h5>
+                        <p>Mark daily attendance</p>
+                    </a>
+                </div>
+
+                <div class="col-6">
+                    <a asp-controller="Reports" asp-action="MonthlySummary" class="system-card">
+                        <h5>Monthly Reports</h5>
+                        <p>View summaries</p>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Image -->
+        <div class="col-md-6 text-center mt-4 mt-md-0">
+            <img src="~/images/leave.png" class="img-fluid" style="max-height:420px;" />
+        </div>
+
+    </div>
+
+</div>

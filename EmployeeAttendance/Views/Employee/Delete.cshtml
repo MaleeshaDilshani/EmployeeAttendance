@@ -1,0 +1,34 @@
+﻿@model EmployeeAttendance.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-danger text-white">
+        <h5>Delete Employee</h5>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete the following employee?</p>
+
+        <ul>
+            <li><strong>ID:</strong> @Model.Id</li>
+            <li><strong>Full Name:</strong> @Model.FullName</li>
+            <li><strong>Department:</strong> @Model.Department</li>
+            <li><strong>Email:</strong> @Model.Email</li>
+            <li><strong>Phone:</strong> @Model.Phone</li>
+            <li><strong>Status:</strong> @(Model.IsActive ? "Active" : "Inactive")</li>
+        </ul>
+
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Yes, Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+

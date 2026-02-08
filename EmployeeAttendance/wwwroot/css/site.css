@@ -1,0 +1,104 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+body {
+    background-color: #FAF7F2;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #C2A878;
+    min-height: 100vh;
+    padding: 20px;
+    color: #3A2E1F;
+}
+
+    .sidebar h4 {
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    .sidebar a {
+        color: #3A2E1F;
+        text-decoration: none;
+        display: block;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+        .sidebar a:hover {
+            background-color: #8B6F47;
+            color: white;
+            transform: translateX(5px);
+        }
+
+/* Main content */
+.main-content {
+    padding: 25px;
+}
+
+/* Cards */
+.dashboard-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+
+/* Tables */
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Buttons */
+.btn-cream {
+    background-color: #C2A878;
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
+
+    .btn-cream:hover {
+        background-color: #8B6F47;
+        color: white;
+    }
+
+/* Navbar */
+.top-navbar {
+    background: pink ;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
